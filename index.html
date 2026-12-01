@@ -217,6 +217,57 @@ body{background:#fff8e9}
   .hero-image{transform:none;transition:none}
   .invitation-reveal .hero-number,.invitation-reveal .hero-copy>*,.delivery.is-driving .cake-truck,.sprinkles i{animation:none}
 }
+
+:root{--checker:repeating-conic-gradient(#30251b 0% 25%,#fff4dc 0% 50%) 0 0/24px 24px}
+#invitation>.hazard:first-child{height:12px;background:var(--checker)}
+.intro{background:radial-gradient(ellipse at 50% 34%,#fffaf0 2%,#fae9c3 65%,#e9c898);transition:opacity .36s ease .67s,visibility 0s linear 1.03s}
+.intro-actions{gap:12px}
+.env{gap:9px}
+.env .inv{color:#382715;font-size:clamp(1.6rem,6vw,2.3rem)}
+.env svg{width:min(73vw,316px)}
+.env .tap{background:#ffc958}
+.intro-road{pointer-events:none;position:absolute;bottom:0;inset-inline:0;height:14vh;background:#362a20;border-top:10px solid #cf9b59}
+.intro-road::after{content:"";position:absolute;top:45%;inset-inline:0;height:4px;background:repeating-linear-gradient(90deg,#f8d78d 0 44px,transparent 44px 74px)}
+.signal{display:flex;gap:7px;padding:6px 8px;border-radius:999px;background:#33281e;border:2px solid #584028;box-shadow:0 3px 0 #a4763f}
+.signal i{width:13px;height:13px;border-radius:50%;background:#fc6e56;opacity:.22}
+.signal i:nth-child(2){background:#ffd759}
+.signal i:nth-child(3){background:#76eea0}
+.signal i:first-child{opacity:1}
+.intro.starting:not(.open) .signal i:first-child{opacity:.22}
+.intro.starting:not(.open) .signal i:nth-child(2),.intro.open .signal i:nth-child(3){opacity:1;box-shadow:0 0 10px currentColor}
+.intro.open .signal i:first-child{opacity:.22}
+.record-button{display:flex;align-items:center;gap:8px;background:#fff7e5}
+.record{flex:none;display:inline-grid;place-items:center;border-radius:50%;width:24px;aspect-ratio:1;background:repeating-radial-gradient(circle,#2a2622 0 2px,#403931 2px 3px);box-shadow:0 1px 2px #30251b66}
+.record::after{content:"";width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#30251b 0 13%,#ffc958 18% 68%,#eaab39 70%)}
+.music[aria-pressed="true"] .record{animation:record-spin 3.2s linear infinite}
+.music[aria-pressed="true"] .record::after{background:radial-gradient(circle,#30251b 0 13%,#ffc958 18% 60%,#eaab39 63% 70%)}
+.record::before{content:"";position:absolute;width:6px;height:2px;background:#fff1ce88;border-radius:50%;transform:translate(5px,-7px) rotate(28deg)}
+.record{position:relative}
+@keyframes record-spin{to{transform:rotate(360deg)}}
+.hero-copy h1 span{color:#ffd36b}
+.replay{display:block;min-height:44px;padding:0;margin:8px 0 0;border:0;background:none;color:inherit;font:600 1rem var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cake-truck{left:var(--truck-position,8px);transition:left .4s cubic-bezier(.22,.67,.24,1);bottom:19px}
+.delivery button{margin-right:8px}
+.delivery progress{width:min(80px,27%);height:12px;vertical-align:middle;accent-color:#a65b23}
+@media(min-width:681px){
+  .hero{background:#fff4dc;grid-template-columns:minmax(330px,43%) minmax(0,1fr);min-height:0}
+  .hero-art{position:relative;grid-area:1/2;min-height:100%;z-index:0}
+  .hero-art::after{background:linear-gradient(0deg,#24181138,transparent 40%)}
+  .hero-copy{grid-area:1/1;color:#39261a;padding:clamp(44px,7vw,100px) clamp(28px,5vw,80px)}
+  .hero-copy h1{color:#352418;font-size:clamp(2.4rem,5.4vw,6.4rem);text-shadow:none}
+  .hero-copy h1 span,.hero-copy .kicker,.hero-copy .countdown{color:#8a451e}
+  .hero-copy .lede{color:#4f3a26}
+  .hero-number{right:9%;top:5%}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .intro{overflow-y:auto}
+  .intro-road{display:none}
+  .env svg{width:min(34vh,250px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .music[aria-pressed="true"] .record{animation:none}
+  .cake-truck{transition:none}
+}
 </style>
 </head>
 <body>
@@ -259,12 +310,14 @@ body{background:#fff8e9}
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Birthday invitation" hidden>
   <div class="intro-actions">
+    <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
   <button class="env" id="env" type="button" aria-label="Open the invitation quietly">
-    <span class="inv">You're invited</span>
+    <span class="inv">You’re invited</span>
     <svg viewBox="0 0 340 250" aria-hidden="true">
+      <defs><pattern id="envelope-check" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#fff4dc"/><path d="M0 0h16v16H0zM16 16h16v16H16z" fill="#30251b"/></pattern></defs>
       <g class="wiggle" style="transform-origin:170px 140px">
         <rect x="20" y="60" width="300" height="180" rx="10" fill="#e9a83a" stroke="#4a3423" stroke-width="3"/>
-        <path class="backflap" d="M22 66 L170 -24 L318 66 Z" fill="#e9a83a" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/>
+        <path class="backflap" d="M22 66 L170 -24 L318 66 Z" fill="url(#envelope-check)" stroke="#c88026" stroke-width="6" stroke-linejoin="round"/>
         <g class="letter"><rect x="40" y="70" width="260" height="150" rx="6" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.5"/>
           <text x="170" y="118" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="22" fill="#e07b39">YUVAAN IS</text>
           <text x="170" y="150" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="22" fill="#e07b39">TURNING 3!</text></g>
@@ -280,9 +333,9 @@ body{background:#fff8e9}
     </svg>
     <span class="tap">Open invitation</span>
   </button>
-    <button class="intro-music" id="env-music" type="button">Open with music</button>
+    <button class="intro-music record-button" id="env-music" type="button"><span class="record" aria-hidden="true"></span>Open with music</button>
   </div>
-  <div class="dunes" aria-hidden="true"></div>
+  <div class="intro-road" aria-hidden="true"></div>
 </div>
 <div id="invitation">
 <div class="hazard"></div>
@@ -292,12 +345,13 @@ body{background:#fff8e9}
     <span class="hero-number" aria-hidden="true">3</span>
   </div>
   <div class="hero-copy">
-    <p class="kicker">Construction birthday party</p>
-    <h1 id="invite-title" tabindex="-1">Yuvaan is<br>turning 3!</h1>
-    <p class="lede">Grab a hard hat and come dig into cake with our little foreman.</p>
+    <p class="kicker">A construction birthday party</p>
+    <h1 id="invite-title" tabindex="-1">Yuvaan is<br>turning <span>3!</span></h1>
+    <p class="lede">Join our little foreman for a birthday dig and a slice of cake.</p>
     <p class="party-date"><time datetime="2026-12-20T16:30:00-08:00">Sunday, December 20</time> · 4:30–6:30 PM</p>
     <p class="countdown" id="countdown" hidden></p>
     <a class="chip hero-rsvp" href="#rsvp">RSVP for the party</a>
+    <button class="replay" id="replay" type="button" hidden>Replay the opening</button>
   </div>
 </header>
 
@@ -311,13 +365,14 @@ body{background:#fff8e9}
 </div>
 <div class="delivery" id="delivery">
   <h2>Deliver the cake</h2>
-  <p>Help the dump truck bring Yuvaan’s birthday cake to the party.</p>
+  <p>Tap or press the button three times to deliver Yuvaan’s cake.</p>
   <div class="track" aria-hidden="true">
     <div class="finish"></div>
     <svg class="cake-truck" viewBox="0 -40 200 132"><use href="#truck" width="200" height="132" y="-40"/></svg>
     <div id="sprinkles" class="sprinkles"></div>
   </div>
   <button class="chip" id="drive" type="button" hidden>Drive the truck</button>
+  <progress id="delivery-progress" aria-label="Cake delivery progress" max="3" value="0" hidden></progress>
   <p class="delivery-status" id="delivery-status" role="status"></p>
 </div>
 </section>
@@ -347,13 +402,7 @@ body{background:#fff8e9}
           </div>
         </div>
       </li>
-      <li class="fact">
-        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 36Q7 12 27 12T47 36Z" fill="#f0b43c" stroke="#4a3423" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 12v24M18 15q-3 9-3 21M36 15q3 9 3 21" fill="none" stroke="#4a3423" stroke-width="2"/><rect x="3" y="35" width="48" height="8" rx="4" fill="#f0b43c" stroke="#4a3423" stroke-width="2.6"/></svg>
-        <div>
-          <h2>Dress for a dig</h2>
-          <p>Hard hats are optional and big smiles are required.</p>
-        </div>
-      </li>
+      
     </ul>
   </div>
 
@@ -408,8 +457,7 @@ body{background:#fff8e9}
   <p>or Surbhi at <a href="sms:+19198840864">(919) 884-0864</a></p>
 </footer>
 <button class="music" id="music" type="button" aria-label="Birthday music" aria-pressed="false" hidden>
-  <span class="on"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
-  <svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15V4l9-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5" cy="15" r="2.4" fill="currentColor"/><circle cx="14" cy="13" r="2.4" fill="currentColor"/></svg>
+  <span class="record" aria-hidden="true"></span>
   <span class="lbl">Play music</span>
 </button>
 <div class="hazard"></div>
@@ -552,19 +600,38 @@ body{background:#fff8e9}
   music.hidden = !Audio;
   $('env-music').hidden = !Audio;
 
-  function openInvitation(withMusic) {
-    if (intro.classList.contains('open')) return;
-    intro.classList.add('open');
-    if (withMusic) startMusic();
-    setTimeout(() => {
-      intro.hidden = true;
-      invitation.inert = false;
-      document.body.classList.remove('locked');
-      $('party-hero').classList.add('invitation-reveal');
-      $('invite-title').focus({ preventScroll: true });
-    }, reduceMotion.matches ? 0 : 1500);
+  const replay = $('replay');
+  replay.hidden = false;
+
+  function showIntro() {
+    intro.classList.remove('starting', 'open');
+    invitation.inert = true;
+    document.body.classList.add('locked');
+    intro.hidden = false;
+    $('party-hero').classList.remove('invitation-reveal');
+    $('env').focus({ preventScroll: true });
   }
 
+  function openInvitation(withMusic) {
+    if (intro.classList.contains('starting')) return;
+    intro.classList.add('starting');
+    if (withMusic) startMusic();
+    else if (playback) stopMusic();
+    const reveal = () => {
+      intro.classList.add('open');
+      setTimeout(() => {
+        intro.hidden = true;
+        invitation.inert = false;
+        document.body.classList.remove('locked');
+        $('party-hero').classList.add('invitation-reveal');
+        $('invite-title').focus({ preventScroll: true });
+      }, reduceMotion.matches ? 0 : 1040);
+    };
+    if (reduceMotion.matches) reveal();
+    else setTimeout(reveal, 260);
+  }
+
+  replay.addEventListener('click', showIntro);
   $('env').addEventListener('click', () => openInvitation(false));
   $('env-music').addEventListener('click', () => openInvitation(true));
   intro.addEventListener('keydown', event => {
@@ -575,6 +642,7 @@ body{background:#fff8e9}
       next.focus();
     }
   });
+
   const hero = $('party-hero');
   if (!reduceMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     hero.addEventListener('pointermove', event => {
@@ -591,44 +659,45 @@ body{background:#fff8e9}
   const delivery = $('delivery');
   const drive = $('drive');
   const deliveryStatus = $('delivery-status');
+  const progress = $('delivery-progress');
   const sprinkles = $('sprinkles');
   drive.hidden = false;
+  progress.hidden = false;
+  const positions = ['8px', '21%', '42%', '63%'];
+  let distance = 0;
+
+  function celebrateDelivery() {
+    drive.textContent = 'Reset the truck';
+    deliveryStatus.textContent = 'Cake delivered! Happy birthday, Yuvaan!';
+    if (reduceMotion.matches) return;
+    for (let index = 0; index < 16; index++) {
+      const piece = document.createElement('i');
+      const angle = index * Math.PI * 2 / 16;
+      piece.style.setProperty('--x', Math.cos(angle) * (34 + index % 4 * 10) + 'px');
+      piece.style.setProperty('--y', Math.sin(angle) * (24 + index % 4 * 8) + 'px');
+      piece.style.setProperty('--spin', index * 37 + 'deg');
+      piece.style.setProperty('--color', ['#f4bb45', '#ef7d54', '#db597a', '#51a5ac'][index % 4]);
+      sprinkles.append(piece);
+    }
+  }
+
   drive.addEventListener('click', () => {
-    if (delivery.classList.contains('is-delivered')) {
-      delivery.classList.remove('is-delivered');
+    distance = (distance + 1) % positions.length;
+    delivery.style.setProperty('--truck-position', positions[distance]);
+    progress.value = distance;
+    if (distance === 0) {
       sprinkles.replaceChildren();
       drive.textContent = 'Drive the truck';
       deliveryStatus.textContent = 'Truck back at the starting line.';
-      return;
+    } else if (distance === 3) {
+      celebrateDelivery();
+    } else {
+      drive.textContent = 'Keep driving';
+      deliveryStatus.textContent = distance === 1 ? 'The cake is on its way!' : 'Almost at the party!';
     }
-    drive.disabled = true;
-    delivery.classList.add('is-driving');
-    deliveryStatus.textContent = 'The cake is on its way…';
-    setTimeout(() => {
-      delivery.classList.remove('is-driving');
-      delivery.classList.add('is-delivered');
-      drive.textContent = 'Reset the truck';
-      drive.disabled = false;
-      deliveryStatus.textContent = 'Cake delivered! Happy birthday, Yuvaan!';
-      if (reduceMotion.matches) return;
-      for (let index = 0; index < 16; index++) {
-        const piece = document.createElement('i');
-        const angle = index * Math.PI * 2 / 16;
-        piece.style.setProperty('--x', Math.cos(angle) * (34 + index % 4 * 10) + 'px');
-        piece.style.setProperty('--y', Math.sin(angle) * (24 + index % 4 * 8) + 'px');
-        piece.style.setProperty('--spin', index * 37 + 'deg');
-        piece.style.setProperty('--color', ['#f4bb45', '#ef7d54', '#db597a', '#51a5ac'][index % 4]);
-        sprinkles.append(piece);
-      }
-    }, reduceMotion.matches ? 0 : 950);
   });
 
-  if (!location.hash) {
-    invitation.inert = true;
-    document.body.classList.add('locked');
-    intro.hidden = false;
-    $('env').focus();
-  }
+  if (!location.hash) showIntro();
 }
 </script>
 </body>
