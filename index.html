@@ -12,8 +12,8 @@
 <style>
 /* Construction-site invitation: one hero scene (crane lowers the "3"), then a calm column of facts and a chunky RSVP. */
 :root{
-  --sky:#8fd3f4; --sky2:#d9f1fb; --yellow:#ffc21a; --orange:#f26a1b; --dirt:#c99a63; --dirt2:#8a5a2b;
-  --ink:#1d1a14; --paper:#fffdf7; --muted:#6b5d48;
+  --sky:#cfe6ea; --sky2:#f6efe2; --yellow:#f0b43c; --orange:#e07b39; --dirt:#e2c697; --sand:#efe0c2; --dirt2:#a9784a;
+  --ink:#4a3423; --paper:#fbf5e9; --muted:#6b5d48;
   --display:"Bowlby One","Arial Black",Impact,sans-serif;
   --body:"Fredoka","Trebuchet MS",system-ui,sans-serif;
 }
@@ -34,10 +34,10 @@ a{color:inherit}
 @keyframes drift{to{transform:translateX(18px)}}
 
 .wrap{max-width:560px;margin:0 auto;padding:0 18px}
-.title{background:var(--dirt);padding:6px 0 26px;text-align:center;border-top:4px solid var(--ink)}
+.title{background:var(--sand);padding:6px 0 26px;text-align:center;border-top:4px solid var(--ink)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,64px);line-height:1;margin:10px 0 8px;text-transform:uppercase;color:var(--yellow);
-   -webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--ink);letter-spacing:.5px;text-wrap:balance}
-.kicker{font-family:var(--display);font-size:clamp(20px,5.6vw,30px);line-height:1.1;margin:22px 0 0;color:var(--paper);-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);text-transform:uppercase;letter-spacing:.5px;text-wrap:balance}
+   -webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;text-shadow:3px 3px 0 var(--ink);letter-spacing:.5px;text-wrap:balance}
+.kicker{font-family:var(--display);font-size:clamp(20px,5.6vw,30px);line-height:1.1;margin:22px 0 0;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;text-wrap:balance}
 .lede{margin:0 auto;max-width:30ch;font-size:19px;font-weight:500;color:var(--ink)}
 
 /* facts */
@@ -57,12 +57,12 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,11vw,64px);li
 /* rsvp */
 .rsvp{background:var(--ink);color:var(--paper);margin-top:30px;padding:34px 0 40px;position:relative}
 .rsvp h2{font-family:var(--display);font-weight:400;color:var(--yellow);font-size:clamp(32px,9vw,46px);line-height:1.02;margin:0 0 6px}
-.rsvp .by{margin:0 0 24px;color:#d9cfbd}
+.rsvp .by{margin:0 0 24px;color:#eadcc6}
 form{display:grid;gap:22px}
 label.f{display:grid;gap:8px;font-weight:600}
-input[type=text],textarea{font:500 17px/1.4 var(--body);width:100%;padding:13px 14px;border-radius:12px;border:2.5px solid #4a4336;background:#2a261e;color:var(--paper)}
+input[type=text],textarea{font:500 17px/1.4 var(--body);width:100%;padding:13px 14px;border-radius:12px;border:2.5px solid #7a5c44;background:#5a4130;color:var(--paper)}
 textarea{min-height:84px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#8b8170}
+input::placeholder,textarea::placeholder{color:#c4ab8f}
 input:focus-visible,textarea:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .bad{border-color:var(--orange)!important}
 fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
@@ -70,13 +70,13 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
 .choice{display:grid;gap:10px}
 .choice label{position:relative;display:block}
 .choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.choice span{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:2.5px solid #4a4336;border-radius:14px;font-weight:600;font-size:18px;background:#2a261e;transition:background .15s,border-color .15s}
-.choice span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2.5px solid #8b8170}
+.choice span{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:2.5px solid #7a5c44;border-radius:14px;font-weight:600;font-size:18px;background:#5a4130;transition:background .15s,border-color .15s}
+.choice span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2.5px solid #c4ab8f}
 .choice input:checked+span{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
 .choice input:checked+span::before{border-color:var(--ink);background:radial-gradient(var(--ink) 0 5px,transparent 6px)}
 .choice input:focus-visible+span{outline:3px solid var(--orange);outline-offset:3px}
 .counts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ctr{background:#2a261e;border:2.5px solid #4a4336;border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.ctr{background:#5a4130;border:2.5px solid #7a5c44;border-radius:14px;padding:12px 14px;display:grid;gap:8px}
 .ctr .lbl{font-weight:600}
 .step{display:flex;align-items:center;justify-content:space-between}
 .step button{width:46px;height:46px;border-radius:50%;border:2.5px solid var(--yellow);background:transparent;color:var(--yellow);font:700 26px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0}
@@ -91,105 +91,149 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
 .done .roll{animation:roll 1.2s cubic-bezier(.2,.8,.2,1) both}
 @keyframes roll{from{transform:translateX(-260px)}to{transform:translateX(0)}}
 .done h3{font-family:var(--display);font-weight:400;color:var(--yellow);font-size:34px;line-height:1.05;margin:4px 0 0}
-.done p{margin:0;color:#d9cfbd;max-width:32ch}
+.done p{margin:0;color:#eadcc6;max-width:32ch}
 .linkbtn{background:none;border:0;color:var(--yellow);font:600 16px var(--body);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
 
 .foot{background:var(--dirt);text-align:center;padding:22px 18px 26px;font-weight:500}
 .foot p{margin:0 0 6px}
 .foot a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+/* envelope intro */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#fbf5e9,#efe0c2);transition:opacity .6s ease .9s,visibility 0s linear 1.5s}
+.intro .dunes{position:absolute;left:0;right:0;bottom:0;height:24vh;background:#e2c697;border-top:3px solid #c9a674;border-radius:60% 60% 0 0/30% 30% 0 0}
+.env{position:relative;z-index:1;background:none;border:0;padding:0;cursor:pointer;display:grid;justify-items:center;gap:14px;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.env .inv{font-family:var(--display);font-size:clamp(26px,7vw,36px);color:var(--orange);letter-spacing:.5px;text-transform:uppercase}
+.env svg{width:min(78vw,340px);height:auto;overflow:visible}
+.env .tap{font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:1px}
+.env:focus-visible{outline:3px solid var(--orange);outline-offset:8px;border-radius:12px}
+.flap{transform-origin:50% 0;transform-box:fill-box;transition:transform .25s ease-in}
+.letter{transition:transform .6s cubic-bezier(.2,.8,.2,1) .45s}
+.env:hover .wiggle{animation:wig .6s ease}
+@keyframes wig{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.backflap{opacity:0;transform-origin:50% 100%;transform-box:fill-box;transform:scaleY(0);transition:transform .3s ease-out .25s,opacity 0s linear .25s}
+.intro.open .flap{transform:scaleY(0)}
+.intro.open .backflap{opacity:1;transform:scaleY(1)}
+.intro.open .letter{transform:translateY(-58px)}
+.intro.open{opacity:0;visibility:hidden}
+body.locked{overflow:hidden}
+body.locked .drop,body.locked .swing{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.flap,.backflap,.letter,.intro{transition:none!important}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.drop,.swing,.cloud,.done .roll{animation:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="cone" viewBox="0 0 30 40">
-      <path d="M15 2 L26 34 L4 34 Z" fill="#f26a1b" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M10 16 L20 16 M7 25 L23 25" stroke="#fffdf7" stroke-width="3.5"/>
-      <rect x="1" y="33" width="28" height="5" rx="1.5" fill="#1d1a14"/>
+      <path d="M15 2 L26 34 L4 34 Z" fill="#e07b39" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M10 16 L20 16 M7 25 L23 25" stroke="#fbf5e9" stroke-width="3.5"/>
+      <rect x="1" y="33" width="28" height="5" rx="1.5" fill="#4a3423"/>
     </symbol>
     <symbol id="truck" viewBox="0 -40 200 132">
       <g id="cake">
-        <rect x="30" y="6" width="68" height="26" rx="4" fill="#ff9fc0" stroke="#1d1a14" stroke-width="2.5"/>
-        <path d="M30 12 Q30 6 36 6 L92 6 Q98 6 98 12 L98 14 Q93 20 88 14 Q83 21 78 14 Q73 21 68 14 Q63 21 58 14 Q53 21 48 14 Q43 21 38 14 Q34 19 30 15 Z" fill="#fffdf7" stroke="#1d1a14" stroke-width="2" stroke-linejoin="round"/>
-        <g fill="#ffc21a" stroke="#1d1a14" stroke-width="1.5"><circle cx="42" cy="25" r="2.6"/><circle cx="58" cy="25" r="2.6"/><circle cx="74" cy="25" r="2.6"/><circle cx="88" cy="25" r="2.6"/></g>
-        <rect x="44" y="-12" width="40" height="19" rx="3" fill="#fffdf7" stroke="#1d1a14" stroke-width="2.5"/>
-        <path d="M44 -7 Q49 -2 54 -7 Q59 -2 64 -7 Q69 -2 74 -7 Q79 -2 84 -7" fill="none" stroke="#ff9fc0" stroke-width="2.5"/>
-        <g stroke="#1d1a14" stroke-width="1.5"><rect x="52" y="-28" width="5" height="16" fill="#2f7fd8"/><rect x="61.5" y="-28" width="5" height="16" fill="#ffc21a"/><rect x="71" y="-28" width="5" height="16" fill="#2f7fd8"/></g>
-        <g fill="#ffc21a" stroke="#f26a1b" stroke-width="1.3"><path d="M54.5 -38 Q58 -33 54.5 -29 Q51 -33 54.5 -38 Z"/><path d="M64 -38 Q67.5 -33 64 -29 Q60.5 -33 64 -38 Z"/><path d="M73.5 -38 Q77 -33 73.5 -29 Q70 -33 73.5 -38 Z"/></g>
+        <rect x="30" y="6" width="68" height="26" rx="4" fill="#f2a7b5" stroke="#4a3423" stroke-width="2.5"/>
+        <path d="M30 12 Q30 6 36 6 L92 6 Q98 6 98 12 L98 14 Q93 20 88 14 Q83 21 78 14 Q73 21 68 14 Q63 21 58 14 Q53 21 48 14 Q43 21 38 14 Q34 19 30 15 Z" fill="#fbf5e9" stroke="#4a3423" stroke-width="2" stroke-linejoin="round"/>
+        <g fill="#f0b43c" stroke="#4a3423" stroke-width="1.5"><circle cx="42" cy="25" r="2.6"/><circle cx="58" cy="25" r="2.6"/><circle cx="74" cy="25" r="2.6"/><circle cx="88" cy="25" r="2.6"/></g>
+        <rect x="44" y="-12" width="40" height="19" rx="3" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.5"/>
+        <path d="M44 -7 Q49 -2 54 -7 Q59 -2 64 -7 Q69 -2 74 -7 Q79 -2 84 -7" fill="none" stroke="#f2a7b5" stroke-width="2.5"/>
+        <g stroke="#4a3423" stroke-width="1.5"><rect x="52" y="-28" width="5" height="16" fill="#6f9fc9"/><rect x="61.5" y="-28" width="5" height="16" fill="#f0b43c"/><rect x="71" y="-28" width="5" height="16" fill="#6f9fc9"/></g>
+        <g fill="#f0b43c" stroke="#e07b39" stroke-width="1.3"><path d="M54.5 -38 Q58 -33 54.5 -29 Q51 -33 54.5 -38 Z"/><path d="M64 -38 Q67.5 -33 64 -29 Q60.5 -33 64 -38 Z"/><path d="M73.5 -38 Q77 -33 73.5 -29 Q70 -33 73.5 -38 Z"/></g>
       </g>
-      <path d="M10 30 L114 30 L108 62 L18 62 Z" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M26 38 L100 38 M30 48 L98 48" stroke="#e0a400" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M118 62 L118 26 Q118 20 124 20 L150 20 Q156 20 159 26 L174 46 L186 48 Q192 50 192 56 L192 62 Z" fill="#f26a1b" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M126 28 L148 28 L163 46 L126 46 Z" fill="#d8eef7" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="184" y="51" width="8" height="5" rx="1.5" fill="#ffe680" stroke="#1d1a14" stroke-width="1.5"/>
-      <rect x="6" y="60" width="188" height="9" rx="3" fill="#1d1a14"/>
-      <g stroke="#1d1a14" stroke-width="2.5">
-        <circle cx="38" cy="74" r="14" fill="#1d1a14"/><circle cx="38" cy="74" r="5.5" fill="#fffdf7"/>
-        <circle cx="72" cy="74" r="14" fill="#1d1a14"/><circle cx="72" cy="74" r="5.5" fill="#fffdf7"/>
-        <circle cx="164" cy="74" r="14" fill="#1d1a14"/><circle cx="164" cy="74" r="5.5" fill="#fffdf7"/>
+      <path d="M10 30 L114 30 L108 62 L18 62 Z" fill="#f0b43c" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M26 38 L100 38 M30 48 L98 48" stroke="#d49a28" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M118 62 L118 26 Q118 20 124 20 L150 20 Q156 20 159 26 L174 46 L186 48 Q192 50 192 56 L192 62 Z" fill="#e07b39" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M126 28 L148 28 L163 46 L126 46 Z" fill="#d8eef7" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="184" y="51" width="8" height="5" rx="1.5" fill="#fbe3a0" stroke="#4a3423" stroke-width="1.5"/>
+      <rect x="6" y="60" width="188" height="9" rx="3" fill="#4a3423"/>
+      <g stroke="#4a3423" stroke-width="2.5">
+        <circle cx="38" cy="74" r="14" fill="#4a3423"/><circle cx="38" cy="74" r="5.5" fill="#fbf5e9"/>
+        <circle cx="72" cy="74" r="14" fill="#4a3423"/><circle cx="72" cy="74" r="5.5" fill="#fbf5e9"/>
+        <circle cx="164" cy="74" r="14" fill="#4a3423"/><circle cx="164" cy="74" r="5.5" fill="#fbf5e9"/>
       </g>
     </symbol>
     <symbol id="excavator" viewBox="-20 -8 126 80">
-      <path d="M44 34 L18 4 L-2 40" fill="none" stroke="#1d1a14" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M44 34 L18 4 L-2 40" fill="none" stroke="#ffc21a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M-12 36 L8 38 L4 54 Q-6 60 -14 50 Z" fill="#7c7466" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="34" y="28" width="62" height="26" rx="4" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.5"/>
-      <rect x="64" y="6" width="30" height="24" rx="3" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.5"/>
-      <rect x="70" y="11" width="18" height="12" fill="#d8eef7" stroke="#1d1a14" stroke-width="2"/>
-      <rect x="28" y="52" width="74" height="18" rx="9" fill="#1d1a14"/>
-      <g fill="#7c7466"><circle cx="40" cy="61" r="4"/><circle cx="56" cy="61" r="4"/><circle cx="72" cy="61" r="4"/><circle cx="88" cy="61" r="4"/></g>
+      <path d="M44 34 L18 4 L-2 40" fill="none" stroke="#4a3423" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 34 L18 4 L-2 40" fill="none" stroke="#f0b43c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-12 36 L8 38 L4 54 Q-6 60 -14 50 Z" fill="#9c9183" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="34" y="28" width="62" height="26" rx="4" fill="#f0b43c" stroke="#4a3423" stroke-width="2.5"/>
+      <rect x="64" y="6" width="30" height="24" rx="3" fill="#f0b43c" stroke="#4a3423" stroke-width="2.5"/>
+      <rect x="70" y="11" width="18" height="12" fill="#d8eef7" stroke="#4a3423" stroke-width="2"/>
+      <rect x="28" y="52" width="74" height="18" rx="9" fill="#4a3423"/>
+      <g fill="#9c9183"><circle cx="40" cy="61" r="4"/><circle cx="56" cy="61" r="4"/><circle cx="72" cy="61" r="4"/><circle cx="88" cy="61" r="4"/></g>
     </symbol>
     <symbol id="cloud" viewBox="0 0 100 44">
-      <path d="M14 40 Q0 40 4 28 Q8 18 22 22 Q24 6 42 8 Q54 0 66 10 Q84 6 86 22 Q100 24 96 36 Q94 40 86 40 Z" fill="#fffdf7" stroke="#1d1a14" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M14 40 Q0 40 4 28 Q8 18 22 22 Q24 6 42 8 Q54 0 66 10 Q84 6 86 22 Q100 24 96 36 Q94 40 86 40 Z" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.5" stroke-linejoin="round"/>
     </symbol>
     <clipPath id="belowjib"><rect x="0" y="60" width="400" height="200"/></clipPath>
   </defs>
 </svg>
 
+<div class="intro" id="intro">
+  <button class="env" id="env" type="button" aria-label="Open the invitation">
+    <span class="inv">You're invited</span>
+    <svg viewBox="0 0 340 250" aria-hidden="true">
+      <g class="wiggle" style="transform-origin:170px 140px">
+        <rect x="20" y="60" width="300" height="180" rx="10" fill="#e9a83a" stroke="#4a3423" stroke-width="3"/>
+        <path class="backflap" d="M22 66 L170 -24 L318 66 Z" fill="#e9a83a" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/>
+        <g class="letter"><rect x="40" y="70" width="260" height="150" rx="6" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.5"/>
+          <text x="170" y="118" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="22" fill="#e07b39">YUVAAN IS</text>
+          <text x="170" y="150" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="22" fill="#e07b39">TURNING 3!</text></g>
+        <path d="M22 66 L170 160 L318 66 L318 238 L22 238 Z" fill="#f0b43c" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 236 L150 150 M316 236 L190 150" stroke="#d49a28" stroke-width="2.5" fill="none"/>
+        <path d="M22 66 L170 160 L318 66 Z" class="flap" fill="#f3bd4c" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/>
+        <g transform="rotate(-6 170 222)"><rect x="6" y="208" width="328" height="26" fill="#f0b43c" stroke="#4a3423" stroke-width="2.5"/>
+          <path d="M6 208 l16 26 M38 208 l16 26 M70 208 l16 26" stroke="#4a3423" stroke-width="7" opacity=".85"/>
+          <path d="M270 208 l16 26 M302 208 l16 26" stroke="#4a3423" stroke-width="7" opacity=".85"/>
+          <text x="178" y="226" text-anchor="middle" font-family="Fredoka, Trebuchet MS, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#4a3423">CAUTION · PARTY ZONE</text></g>
+        <g transform="translate(4 34) rotate(-16)"><path d="M0 46 Q0 6 36 6 T72 46 Z" fill="#f0b43c" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/><path d="M36 6 v40 M22 9 q-5 16 -5 37 M50 9 q5 16 5 37" fill="none" stroke="#4a3423" stroke-width="2.2"/><rect x="-6" y="44" width="84" height="10" rx="5" fill="#f0b43c" stroke="#4a3423" stroke-width="3"/></g>
+      </g>
+    </svg>
+    <span class="tap">Tap the envelope to open</span>
+  </button>
+  <div class="dunes" aria-hidden="true"></div>
+</div>
 <div class="hazard"></div>
 <header class="hero">
   <svg class="scene" viewBox="0 0 400 228" role="img" aria-label="A construction site: a crane lowers a giant orange number 3, an excavator digs, and a dump truck carries a birthday cake">
     <g class="cloud"><use href="#cloud" x="40" y="70" width="58" height="26"/><use href="#cloud" x="232" y="88" width="64" height="28"/></g>
-    <g stroke="#1d1a14" stroke-width="2.6" stroke-linecap="round"><path d="M372 8v6M372 52v6M348 33h6M390 33h6M355 16l4 4M385 46l4 4M355 50l4-4M385 20l4-4"/></g>
-    <circle cx="372" cy="33" r="13" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.6"/>
+    <g stroke="#4a3423" stroke-width="2.6" stroke-linecap="round"><path d="M372 8v6M372 52v6M348 33h6M390 33h6M355 16l4 4M385 46l4 4M355 50l4-4M385 20l4-4"/></g>
+    <circle cx="372" cy="33" r="13" fill="#f0b43c" stroke="#4a3423" stroke-width="2.6"/>
 
     <!-- crane -->
-    <g stroke="#1d1a14" stroke-linejoin="round">
+    <g stroke="#4a3423" stroke-linejoin="round">
       <path d="M339 22 L238 50 M339 22 L384 50" fill="none" stroke-width="2"/>
-      <path d="M333 50 L339 22 L345 50" fill="#ffc21a" stroke-width="2.4"/>
-      <rect x="330" y="60" width="18" height="152" fill="#ffc21a" stroke-width="2.6"/>
+      <path d="M333 50 L339 22 L345 50" fill="#f0b43c" stroke-width="2.4"/>
+      <rect x="330" y="60" width="18" height="152" fill="#f0b43c" stroke-width="2.6"/>
       <path d="M330 72 L348 86 L330 100 L348 114 L330 128 L348 142 L330 156 L348 170 L330 184 L348 198 L330 212" fill="none" stroke-width="2"/>
-      <rect x="14" y="48" width="376" height="13" fill="#ffc21a" stroke-width="2.6"/>
+      <rect x="14" y="48" width="376" height="13" fill="#f0b43c" stroke-width="2.6"/>
       <path d="M20 48 L28 61 L36 48 L44 61 L52 48 L60 61 L68 48 L76 61 L84 48 L92 61 L100 48 L108 61 L116 48 L124 61 L132 48 L140 61 L148 48 L156 61 L164 48 L172 61 L180 48 L188 61 L196 48 L204 61 L212 48 L220 61 L228 48 L236 61 L244 48 L252 61 L260 48 L268 61 L276 48 L284 61 L292 48 L300 61 L308 48 L316 61 L324 48" fill="none" stroke-width="1.6"/>
-      <rect x="352" y="61" width="22" height="22" fill="#7c7466" stroke-width="2"/>
-      <rect x="304" y="61" width="26" height="22" rx="3" fill="#f26a1b" stroke-width="2.4"/>
+      <rect x="352" y="61" width="22" height="22" fill="#9c9183" stroke-width="2"/>
+      <rect x="304" y="61" width="26" height="22" rx="3" fill="#e07b39" stroke-width="2.4"/>
       <rect x="309" y="65" width="16" height="10" fill="#d8eef7" stroke-width="1.8"/>
-      <rect x="140" y="61" width="20" height="8" rx="2" fill="#7c7466" stroke-width="2"/>
+      <rect x="140" y="61" width="20" height="8" rx="2" fill="#9c9183" stroke-width="2"/>
     </g>
     <!-- bunting -->
-    <g stroke="#1d1a14" stroke-width="1.4" stroke-linejoin="round">
+    <g stroke="#4a3423" stroke-width="1.4" stroke-linejoin="round">
       <path d="M22 61 Q70 80 132 62 M168 62 Q230 80 298 62" fill="none"/>
-      <path d="M34 66 l10 3 -7 9z" fill="#f26a1b"/><path d="M54 71 l10 1 -6 10z" fill="#2f7fd8"/><path d="M76 72 l10 -1 -4 10z" fill="#ffc21a"/><path d="M98 70 l10 -3 -3 10z" fill="#ff9fc0"/>
-      <path d="M180 66 l10 3 -7 9z" fill="#ffc21a"/><path d="M202 71 l10 1 -6 10z" fill="#ff9fc0"/><path d="M226 72 l10 -1 -4 10z" fill="#2f7fd8"/><path d="M250 71 l10 -2 -4 10z" fill="#f26a1b"/><path d="M273 67 l10 -3 -3 10z" fill="#ffc21a"/>
+      <path d="M34 66 l10 3 -7 9z" fill="#e07b39"/><path d="M54 71 l10 1 -6 10z" fill="#6f9fc9"/><path d="M76 72 l10 -1 -4 10z" fill="#f0b43c"/><path d="M98 70 l10 -3 -3 10z" fill="#f2a7b5"/>
+      <path d="M180 66 l10 3 -7 9z" fill="#f0b43c"/><path d="M202 71 l10 1 -6 10z" fill="#f2a7b5"/><path d="M226 72 l10 -1 -4 10z" fill="#6f9fc9"/><path d="M250 71 l10 -2 -4 10z" fill="#e07b39"/><path d="M273 67 l10 -3 -3 10z" fill="#f0b43c"/>
     </g>
     <!-- the 3: lowered on load, then swings -->
     <g clip-path="url(#belowjib)">
       <g class="drop"><g class="swing">
-        <path d="M150 -200 L150 92" stroke="#1d1a14" stroke-width="2"/>
-        <path d="M146 90 q4 -8 8 0 q0 5 -4 6" fill="none" stroke="#1d1a14" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M150 96 L124 110 M150 96 L176 110" stroke="#1d1a14" stroke-width="1.6"/>
-        <rect x="123" y="113" width="60" height="60" rx="6" fill="#1d1a14"/>
-        <rect x="120" y="110" width="60" height="60" rx="6" fill="#f26a1b" stroke="#1d1a14" stroke-width="2.8"/>
-        <rect x="127" y="117" width="46" height="46" rx="3" fill="none" stroke="#ffb27a" stroke-width="1.6"/>
-        <text x="150" y="160" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="46" fill="#fffdf7" stroke="#1d1a14" stroke-width="2.2" paint-order="stroke">3</text>
+        <path d="M150 -200 L150 92" stroke="#4a3423" stroke-width="2"/>
+        <path d="M146 90 q4 -8 8 0 q0 5 -4 6" fill="none" stroke="#4a3423" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M150 96 L124 110 M150 96 L176 110" stroke="#4a3423" stroke-width="1.6"/>
+        <rect x="123" y="113" width="60" height="60" rx="6" fill="#4a3423"/>
+        <rect x="120" y="110" width="60" height="60" rx="6" fill="#e07b39" stroke="#4a3423" stroke-width="2.8"/>
+        <rect x="127" y="117" width="46" height="46" rx="3" fill="none" stroke="#f3b98f" stroke-width="1.6"/>
+        <text x="150" y="160" text-anchor="middle" font-family="Bowlby One, Arial Black, sans-serif" font-size="46" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.2" paint-order="stroke">3</text>
       </g></g>
     </g>
     <!-- ground -->
-    <path d="M-20 206 Q100 199 200 206 T420 206 L420 240 L-20 240 Z" fill="#c99a63" stroke="#1d1a14" stroke-width="2.6"/>
-    <path d="M10 190 Q24 170 46 172 Q62 166 76 208 Z" fill="#8a5a2b" stroke="#1d1a14" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M-20 206 Q100 199 200 206 T420 206 L420 240 L-20 240 Z" fill="#e2c697" stroke="#4a3423" stroke-width="2.6"/>
+    <path d="M10 190 Q24 170 46 172 Q62 166 76 208 Z" fill="#a9784a" stroke="#4a3423" stroke-width="2.4" stroke-linejoin="round"/>
     <use href="#excavator" x="8" y="134" width="118" height="75"/>
     <use href="#cone" x="134" y="188" width="14" height="19"/>
     <use href="#cone" x="154" y="190" width="12" height="17"/>
@@ -210,7 +254,7 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
   <div class="wrap">
     <ul class="facts">
       <li class="fact">
-        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="5" y="10" width="44" height="38" rx="6" fill="#fffdf7" stroke="#1d1a14" stroke-width="2.6"/><rect x="5" y="10" width="44" height="12" rx="5" fill="#f26a1b" stroke="#1d1a14" stroke-width="2.6"/><path d="M16 5v9M38 5v9" stroke="#1d1a14" stroke-width="3" stroke-linecap="round"/><text x="27" y="43" text-anchor="middle" font-family="Bowlby One, Arial Black" font-size="17">20</text></svg>
+        <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="5" y="10" width="44" height="38" rx="6" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.6"/><rect x="5" y="10" width="44" height="12" rx="5" fill="#e07b39" stroke="#4a3423" stroke-width="2.6"/><path d="M16 5v9M38 5v9" stroke="#4a3423" stroke-width="3" stroke-linecap="round"/><text x="27" y="43" text-anchor="middle" font-family="Bowlby One, Arial Black" font-size="17">20</text></svg>
         <div>
           <h2>Sunday, December 20</h2>
           <p>4:30 to 6:30 in the afternoon</p>
@@ -221,7 +265,7 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
         </div>
       </li>
       <li class="fact">
-        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 50C14 36 9 28 9 21a18 18 0 0 1 36 0c0 7-5 15-18 29Z" fill="#f26a1b" stroke="#1d1a14" stroke-width="2.6" stroke-linejoin="round"/><circle cx="27" cy="21" r="7" fill="#fffdf7" stroke="#1d1a14" stroke-width="2.4"/></svg>
+        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 50C14 36 9 28 9 21a18 18 0 0 1 36 0c0 7-5 15-18 29Z" fill="#e07b39" stroke="#4a3423" stroke-width="2.6" stroke-linejoin="round"/><circle cx="27" cy="21" r="7" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.4"/></svg>
         <div>
           <h2>Downtown Fremont Event Center</h2>
           <p>Liberty Room, 3500 Capitol Ave, Fremont, CA 94538</p>
@@ -232,7 +276,7 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
         </div>
       </li>
       <li class="fact">
-        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 36Q7 12 27 12T47 36Z" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 12v24M18 15q-3 9-3 21M36 15q3 9 3 21" fill="none" stroke="#1d1a14" stroke-width="2"/><rect x="3" y="35" width="48" height="8" rx="4" fill="#ffc21a" stroke="#1d1a14" stroke-width="2.6"/></svg>
+        <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M7 36Q7 12 27 12T47 36Z" fill="#f0b43c" stroke="#4a3423" stroke-width="2.6" stroke-linejoin="round"/><path d="M27 12v24M18 15q-3 9-3 21M36 15q3 9 3 21" fill="none" stroke="#4a3423" stroke-width="2"/><rect x="3" y="35" width="48" height="8" rx="4" fill="#f0b43c" stroke="#4a3423" stroke-width="2.6"/></svg>
         <div>
           <h2>Dress for a dig</h2>
           <p>Hard hats are optional and big smiles are required.</p>
@@ -266,7 +310,7 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
               <div class="step"><button type="button" data-k="kids" data-d="-1" aria-label="One fewer kid">&minus;</button><output id="kids" aria-labelledby="l-kd" aria-live="polite">0</output><button type="button" data-k="kids" data-d="1" aria-label="One more kid">+</button></div>
             </div>
           </div>
-          <label class="f"><span>Allergies or a note for us <span style="font-weight:400;color:#b3a891">(optional)</span></span>
+          <label class="f"><span>Allergies or a note for us <span style="font-weight:400;color:#d8c3a6">(optional)</span></span>
             <textarea id="note" placeholder="Anything we should know?"></textarea>
           </label>
           <p class="err" id="err" role="alert" hidden></p>
@@ -276,7 +320,7 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
 
       <div class="done" id="doneView" hidden aria-live="polite">
         <svg viewBox="0 0 220 120" aria-hidden="true">
-          <path d="M0 112 H220" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 10"/>
+          <path d="M0 112 H220" stroke="#a9784a" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 10"/>
           <g class="roll"><use href="#truck" x="10" y="0" width="200" height="132"/></g>
         </svg>
         <h3 id="doneTitle">Got it!</h3>
@@ -339,6 +383,14 @@ legend{font-weight:600;margin-bottom:10px;padding:0}
   });
   $('again').addEventListener('click', () => { $('doneView').hidden = true; $('formView').hidden = false; $('send').disabled = false; $('send').textContent = 'Send RSVP'; $('name').focus(); });
   render();
+
+  const intro = $('intro');
+  const openEnv = () => {
+    intro.classList.add('open');
+    setTimeout(() => { document.body.classList.remove('locked'); intro.setAttribute('aria-hidden','true'); }, 900);
+    setTimeout(() => intro.remove(), 1600);
+  };
+  $('env').addEventListener('click', openEnv);
 }
 </script>
 </body>
