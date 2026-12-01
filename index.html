@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="Stop! Drop! And roll-on over. Yuvaan is turning 3!">
-<meta property="og:description" content="Sunday, December 20 · 4:30 to 6:30 PM · Downtown Fremont Event Center (Liberty Room). Tap to RSVP.">
+<meta property="og:title" content="Yuvaan is turning 3!">
+<meta property="og:description" content="Sunday, December 20, 2026 · 4:30–6:30 PM · Downtown Fremont Event Center (Liberty Room). Tap to RSVP.">
 <title>Yuvaan's 3rd Birthday</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,9 +142,28 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.flap,.backflap,.letter,.intro{transition:none!important}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.drop,.swing,.cloud,.done .roll{animation:none!important}}
+
+:root{--sky:#d9edea;--sky2:#fff2d5;--paper:#fffbf2;--sand:#ffe6ad;--ink:#312518}
+.hero{background:radial-gradient(ellipse at 50% 78%,var(--sky2),var(--sky) 80%)}
+.title{padding:16px 0 34px}
+.title .wrap{max-width:670px}
+.kicker{font:700 1rem/1.4 var(--body);letter-spacing:.12em;color:#77451f}
+h1{font-size:clamp(2.3rem,9vw,4.8rem);margin:12px 0}
+.party-date{font-weight:700;margin:18px 0 3px}
+.countdown{margin:0 0 6px;color:#704923;font-weight:600}
+.hero-rsvp{background:var(--yellow);margin-top:16px;padding-inline:24px}
+.snap{padding-top:16px}
+.sheet{padding-top:34px}
+.facts{gap:14px}
+.fact{padding:16px;background:#fff5df;border:2px solid #e7cc9a;border-radius:18px}
+.rsvp{scroll-margin-top:12px}
+.foot{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.intro-actions{z-index:1;display:grid;justify-items:center;gap:16px}
+.intro-music{min-height:44px;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;background:var(--yellow);color:var(--ink);font:600 1rem var(--body);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+@media (hover:hover){.chip:hover,.intro-music:hover{background:#ffcf64}}
 </style>
 </head>
-<body class="locked">
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -200,8 +219,9 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
   </defs>
 </svg>
 
-<div class="intro" id="intro">
-  <button class="env" id="env" type="button" aria-label="Open the invitation">
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Birthday invitation" hidden>
+  <div class="intro-actions">
+  <button class="env" id="env" type="button" aria-label="Open the invitation quietly">
     <span class="inv">You're invited</span>
     <svg viewBox="0 0 340 250" aria-hidden="true">
       <g class="wiggle" style="transform-origin:170px 140px">
@@ -220,10 +240,13 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
         <g transform="translate(4 34) rotate(-16)"><path d="M0 46 Q0 6 36 6 T72 46 Z" fill="#f0b43c" stroke="#4a3423" stroke-width="3" stroke-linejoin="round"/><path d="M36 6 v40 M22 9 q-5 16 -5 37 M50 9 q5 16 5 37" fill="none" stroke="#4a3423" stroke-width="2.2"/><rect x="-6" y="44" width="84" height="10" rx="5" fill="#f0b43c" stroke="#4a3423" stroke-width="3"/></g>
       </g>
     </svg>
-    <span class="tap">Tap the envelope to open</span>
+    <span class="tap">Open invitation</span>
   </button>
+    <button class="intro-music" id="env-music" type="button">Open with music</button>
+  </div>
   <div class="dunes" aria-hidden="true"></div>
 </div>
+<div id="invitation">
 <div class="hazard"></div>
 <header class="hero">
   <svg class="scene" viewBox="0 0 400 228" role="img" aria-label="A construction site: a crane lowers a giant orange number 3, an excavator digs, and a dump truck carries a birthday cake">
@@ -275,9 +298,12 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
 
 <section class="title">
   <div class="wrap">
-    <p class="kicker">Stop! Drop! And roll-on over</p>
-    <h1>Yuvaan is turning 3!</h1>
+    <p class="kicker">Construction birthday party</p>
+    <h1 id="invite-title" tabindex="-1">Yuvaan is turning 3!</h1>
     <p class="lede">Grab a hard hat and come dig into cake with our little foreman.</p>
+    <p class="party-date"><time datetime="2026-12-20T16:30:00-08:00">Sunday, December 20</time> · 4:30–6:30 PM</p>
+    <p class="countdown" id="countdown" hidden></p>
+    <a class="chip hero-rsvp" href="#rsvp">RSVP for the party</a>
   </div>
 </section>
 
@@ -295,8 +321,8 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
       <li class="fact">
         <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="5" y="10" width="44" height="38" rx="6" fill="#fbf5e9" stroke="#4a3423" stroke-width="2.6"/><rect x="5" y="10" width="44" height="12" rx="5" fill="#e07b39" stroke="#4a3423" stroke-width="2.6"/><path d="M16 5v9M38 5v9" stroke="#4a3423" stroke-width="3" stroke-linecap="round"/><text x="27" y="43" text-anchor="middle" font-family="Bowlby One, Arial Black" font-size="17">20</text></svg>
         <div>
-          <h2>Sunday, December 20</h2>
-          <p>4:30 to 6:30 in the afternoon</p>
+          <h2>Sunday, December 20, 2026</h2>
+          <p>4:30–6:30 PM Pacific time</p>
           <div class="links">
             <a class="chip" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Yuvaan%27s+3rd+Birthday+Party&dates=20261220T163000%2F20261220T183000&ctz=America%2FLos_Angeles&location=Downtown+Fremont+Event+Center+(Liberty+Room)%2C+3500+Capitol+Ave%2C+Fremont%2C+CA+94538">
               <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8v6M7 11h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add to calendar</a>
@@ -374,12 +400,13 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
   <p>Questions? Text Sunny at <a href="sms:+14133887212">(413) 388-7212</a></p>
   <p>or Surbhi at <a href="sms:+19198840864">(919) 884-0864</a></p>
 </footer>
-<button class="music" id="music" type="button" aria-pressed="false" hidden>
+<button class="music" id="music" type="button" aria-label="Birthday music" aria-pressed="false" hidden>
   <span class="on"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
   <svg class="off" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 15V4l9-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="5" cy="15" r="2.4" fill="currentColor"/><circle cx="14" cy="13" r="2.4" fill="currentColor"/></svg>
   <span class="lbl">Play music</span>
 </button>
 <div class="hazard"></div>
+</div>
 
 <script>
 {
@@ -433,45 +460,119 @@ body.locked .drop,body.locked .swing{animation-play-state:paused}
   const N = {G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
   const song = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
     ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
-  let ac = null, playing = false, timer = null, master = null;
-  const beat = 0.5;
-  const pluck = (f, t, d) => {
-    [1, 2, 3].forEach((h, k) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.type = k ? 'sine' : 'triangle'; o.frequency.value = f * h;
-      const v = [0.22, 0.07, 0.03][k];
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.6, d * 1.6));
-      o.connect(g).connect(master); o.start(t); o.stop(t + Math.max(0.7, d * 1.7));
-    });
-  };
-  const playOnce = () => {
-    let t = ac.currentTime + 0.1;
-    song.forEach(([n, b]) => { pluck(N[n], t, b * beat); t += b * beat; });
-    return (t - ac.currentTime + 1.2) * 1000;
-  };
-  const loop = () => { if (!playing) return; timer = setTimeout(loop, playOnce()); };
-  const mbtn = $('music');
-  const setUI = () => { mbtn.setAttribute('aria-pressed', String(playing)); mbtn.querySelector('.lbl').textContent = playing ? 'Music on' : 'Play music'; };
-  const startMusic = () => {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  const music = $('music');
+  const musicLabel = music.querySelector('.lbl');
+  let audio, playback, timer;
+
+  function playNote(frequency, time, duration, volume, type) {
+    const oscillator = audio.createOscillator();
+    const envelope = audio.createGain();
+    oscillator.type = type;
+    oscillator.frequency.value = frequency;
+    envelope.gain.setValueAtTime(0.0001, time);
+    envelope.gain.exponentialRampToValueAtTime(volume, time + 0.015);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    oscillator.connect(envelope).connect(playback);
+    oscillator.start(time);
+    oscillator.stop(time + duration);
+  }
+
+  function scheduleMusic() {
+    const start = audio.currentTime + 0.06;
+    const beat = 0.49;
+    let time = start;
+    for (const [note, beats] of song) {
+      playNote(N[note], time, 0.65, 0.16, 'triangle');
+      playNote(N[note] * 2, time, 0.34, 0.045, 'sine');
+      time += beats * beat;
+    }
+    for (const [position, bass] of [[1, 130.81], [4, 98], [7, 98], [10, 130.81], [13, 130.81], [16, 87.31], [19, 98], [22, 130.81]]) {
+      playNote(bass, start + position * beat, 1.05, 0.06, 'triangle');
+    }
+    timer = setTimeout(scheduleMusic, (time - audio.currentTime + 1.4) * 1000);
+  }
+
+  function stopMusic() {
+    clearTimeout(timer);
+    playback?.disconnect();
+    playback = null;
+    music.setAttribute('aria-pressed', 'false');
+    musicLabel.textContent = 'Play music';
+  }
+
+  async function startMusic() {
+    if (!Audio || music.disabled || playback) return;
+    music.disabled = true;
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (!master) { master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination); }
-      ac.resume(); master.gain.cancelScheduledValues(ac.currentTime); master.gain.setValueAtTime(0.9, ac.currentTime);
-      playing = true; setUI(); loop();
-    } catch (e) { mbtn.hidden = true; }
-  };
-  const stopMusic = () => { playing = false; clearTimeout(timer); if (ac) master.gain.setTargetAtTime(0.0001, ac.currentTime, 0.08); setUI(); };
-  mbtn.addEventListener('click', () => playing ? stopMusic() : startMusic());
+      audio ??= new Audio();
+      await audio.resume();
+      if (document.hidden) return;
+      playback = audio.createGain();
+      playback.connect(audio.destination);
+      scheduleMusic();
+      music.setAttribute('aria-pressed', 'true');
+      musicLabel.textContent = 'Pause music';
+    } catch {
+      stopMusic();
+      musicLabel.textContent = 'Retry music';
+    } finally {
+      music.disabled = false;
+    }
+  }
+
+  music.addEventListener('click', () => playback ? stopMusic() : startMusic());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playback) stopMusic();
+  });
+
+  const partyStart = Date.parse('2026-12-20T16:30:00-08:00');
+  const partyEnd = Date.parse('2026-12-20T18:30:00-08:00');
+  const countdown = $('countdown');
+  function updateCountdown() {
+    const now = Date.now();
+    const days = Math.ceil((partyStart - now) / 86400000);
+    countdown.hidden = now >= partyEnd;
+    countdown.textContent = now >= partyStart ? 'The party is underway!' :
+      days <= 1 ? 'Less than a day to go!' : days + ' days until the party';
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
 
   const intro = $('intro');
-  const openEnv = () => {
+  const invitation = $('invitation');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  music.hidden = !Audio;
+  $('env-music').hidden = !Audio;
+
+  function openInvitation(withMusic) {
+    if (intro.classList.contains('open')) return;
     intro.classList.add('open');
-    mbtn.hidden = false; startMusic();
-    setTimeout(() => { document.body.classList.remove('locked'); intro.setAttribute('aria-hidden','true'); }, 900);
-    setTimeout(() => intro.remove(), 1600);
-  };
-  $('env').addEventListener('click', openEnv);
+    if (withMusic) startMusic();
+    setTimeout(() => {
+      intro.hidden = true;
+      invitation.inert = false;
+      document.body.classList.remove('locked');
+      $('invite-title').focus({ preventScroll: true });
+    }, reduceMotion.matches ? 0 : 1500);
+  }
+
+  $('env').addEventListener('click', () => openInvitation(false));
+  $('env-music').addEventListener('click', () => openInvitation(true));
+  intro.addEventListener('keydown', event => {
+    if (event.key === 'Escape') openInvitation(false);
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      const next = Audio && document.activeElement === $('env') ? $('env-music') : $('env');
+      next.focus();
+    }
+  });
+  if (!location.hash) {
+    invitation.inert = true;
+    document.body.classList.add('locked');
+    intro.hidden = false;
+    $('env').focus();
+  }
 }
 </script>
 </body>
