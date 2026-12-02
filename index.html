@@ -326,7 +326,7 @@ body{background:#fff8e9}
 @media(prefers-reduced-motion:reduce){.digger-boom,.digger-stick,.digger-bucket{transition:none}}
 
 /* The letter rises from the envelope before the invitation comes into view. */
-.intro{transition:opacity .36s ease 1.24s,visibility 0s linear 1.60s}
+.intro{transition:opacity .36s ease 1.88s,visibility 0s linear 2.24s}
 .paper-reveal{position:absolute;z-index:3;top:48%;left:50%;width:min(78vw,305px);padding:22px 18px 26px;border:1px solid #b48958;border-radius:5px;background:linear-gradient(141deg,#fffaf0,#f9e7c4);box-shadow:0 17px 42px #5e3a2655;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,-30%) scale(.48) rotate(-7deg);overflow:hidden}
 .paper-edge{height:7px;position:absolute;inset:0 0 auto;background:repeating-linear-gradient(135deg,#c88532 0 10px,#fff0cc 10px 20px)}
 .paper-reveal p{margin:0}
@@ -729,13 +729,13 @@ body{background:#fff8e9}
     const reveal = () => {
       intro.classList.add('open');
       setTimeout(() => {
-        try { sessionStorage.setItem('yuvaan-invitation-open', 'yes'); } catch {}
+        try { sessionStorage.setItem(introSessionKey, 'yes'); } catch {}
         intro.hidden = true;
         invitation.inert = false;
         document.body.classList.remove('locked');
         $('party-hero').classList.add('invitation-reveal');
         $('invite-title').focus({ preventScroll: true });
-      }, reduceMotion.matches ? 0 : 1610);
+      }, reduceMotion.matches ? 0 : 2250);
     };
     if (reduceMotion.matches) reveal();
     else setTimeout(reveal, 260);
@@ -854,12 +854,14 @@ body{background:#fff8e9}
   progress.hidden = false;
   renderDelivery();
 
+  const introSessionKey = 'yuvaan-paper-reveal-seen';
   function alreadyOpened() {
-    try { return sessionStorage.getItem('yuvaan-invitation-open') === 'yes'; }
+    try { return sessionStorage.getItem(introSessionKey) === 'yes'; }
     catch { return false; }
   }
 
-  if (!location.hash && !alreadyOpened()) showIntro();
+  const previewOpening = new URLSearchParams(location.search).get('intro') === '1';
+  if (!location.hash && (previewOpening || !alreadyOpened())) showIntro();
 }
 </script>
 </body>
