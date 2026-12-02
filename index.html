@@ -324,6 +324,35 @@ body{background:#fff8e9}
 .delivery[data-step="3"] .digger-load{left:auto;right:calc(9% + 13px);bottom:40px;z-index:1}
 @media(max-width:390px){.digger-machine{left:4%;scale:.84;transform-origin:left bottom}.digger-load{left:calc(4% + 114px)}}
 @media(prefers-reduced-motion:reduce){.digger-boom,.digger-stick,.digger-bucket{transition:none}}
+
+/* The letter rises from the envelope before the invitation comes into view. */
+.intro{transition:opacity .36s ease 1.24s,visibility 0s linear 1.60s}
+.paper-reveal{position:absolute;z-index:3;top:48%;left:50%;width:min(78vw,305px);padding:22px 18px 26px;border:1px solid #b48958;border-radius:5px;background:linear-gradient(141deg,#fffaf0,#f9e7c4);box-shadow:0 17px 42px #5e3a2655;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,-30%) scale(.48) rotate(-7deg);overflow:hidden}
+.paper-edge{height:7px;position:absolute;inset:0 0 auto;background:repeating-linear-gradient(135deg,#c88532 0 10px,#fff0cc 10px 20px)}
+.paper-reveal p{margin:0}
+.paper-kicker{font-size:1rem;font-weight:700;color:#75451f}
+.paper-reveal .paper-name{margin:8px 0 11px;font:400 clamp(1.55rem,6vw,2.4rem)/1.05 var(--display);color:#3d2517}
+.paper-name span{color:#a14a20}
+.paper-date{font-size:1rem;font-weight:600;color:#704523}
+.intro.open .paper-reveal{animation:paper-rise 1.24s cubic-bezier(.2,.72,.22,1) both}
+.intro.open .paper-reveal p{animation:paper-ink .27s ease-out both}
+.intro.open .paper-reveal .paper-kicker{animation-delay:.36s}
+.intro.open .paper-reveal .paper-name{animation-delay:.46s}
+.intro.open .paper-reveal .paper-date{animation-delay:.58s}
+@keyframes paper-rise{
+  0%,25%{opacity:0;transform:translate(-50%,-25%) scale(.48) rotate(-7deg);clip-path:inset(0 0 85%)}
+  39%{opacity:1;clip-path:inset(0 0 0)}
+  68%,100%{opacity:1;transform:translate(-50%,-53%) scale(1) rotate(-2deg);clip-path:inset(0 0 0)}
+}
+@keyframes paper-ink{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero-signs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.site-sign{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:2px solid #50341f;border-radius:8px;background:#fff0cb;color:#412919;box-shadow:0 3px #a5703d;font-weight:700;text-decoration:none}
+.site-sign-primary{background:#ffc958;border-left:10px solid #aa5424}
+.site-sign:focus-visible,.replay:focus-visible{outline:3px solid #da712e;outline-offset:3px}
+@media(hover:hover){.site-sign:hover{background:#ffe0a0}}
+@media(prefers-reduced-motion:reduce){
+  .intro.open .paper-reveal,.intro.open .paper-reveal p{animation:none}
+}
 </style>
 </head>
 <body>
@@ -392,6 +421,12 @@ body{background:#fff8e9}
     <button class="intro-music record-button" id="env-music" type="button"><span class="record" aria-hidden="true"></span>Open with music</button>
   </div>
   <div class="intro-road" aria-hidden="true"></div>
+  <div class="paper-reveal" aria-hidden="true">
+    <div class="paper-edge"></div>
+    <p class="paper-kicker">You’re invited</p>
+    <p class="paper-name">Yuvaan<br>is turning <span>3!</span></p>
+    <p class="paper-date">Sunday, December 20<br>4:30–6:30 PM</p>
+  </div>
 </div>
 <div id="invitation">
 <div class="hazard"></div>
@@ -406,9 +441,11 @@ body{background:#fff8e9}
     <p class="lede">Join our little foreman for a birthday dig and a slice of cake.</p>
     <p class="party-date"><time datetime="2026-12-20T16:30:00-08:00">Sunday, December 20</time> · 4:30–6:30 PM</p>
     <p class="countdown" id="countdown" hidden></p>
-    <a class="chip hero-rsvp" href="#rsvp">RSVP for the party</a>
+    <div class="hero-signs">
+      <a class="site-sign site-sign-primary" href="#rsvp">RSVP for the party</a>
+      <a class="site-sign" href="#party-details">Party details</a>
+    </div>
     <div class="hero-links">
-      <a href="#party-details">Party details</a>
       <button class="replay" id="replay" type="button" hidden>Replay opening</button>
     </div>
   </div>
@@ -698,7 +735,7 @@ body{background:#fff8e9}
         document.body.classList.remove('locked');
         $('party-hero').classList.add('invitation-reveal');
         $('invite-title').focus({ preventScroll: true });
-      }, reduceMotion.matches ? 0 : 1040);
+      }, reduceMotion.matches ? 0 : 1610);
     };
     if (reduceMotion.matches) reveal();
     else setTimeout(reveal, 260);
