@@ -351,7 +351,10 @@ body{background:#fff8e9}
 .site-sign:focus-visible,.replay:focus-visible{outline:3px solid #da712e;outline-offset:3px}
 @media(hover:hover){.site-sign:hover{background:#ffe0a0}}
 @media(prefers-reduced-motion:reduce){
+  .intro.open{opacity:1;visibility:visible}
   .intro.open .paper-reveal,.intro.open .paper-reveal p{animation:none}
+  .intro.open .paper-reveal{opacity:1;transform:translate(-50%,-53%)}
+  .intro.open .intro-actions{visibility:hidden}
 }
 </style>
 </head>
@@ -446,7 +449,7 @@ body{background:#fff8e9}
       <a class="site-sign" href="#party-details">Party details</a>
     </div>
     <div class="hero-links">
-      <button class="replay" id="replay" type="button" hidden>Replay opening</button>
+      <button class="replay" id="replay" type="button" hidden>Replay envelope reveal</button>
     </div>
   </div>
 </header>
@@ -735,7 +738,7 @@ body{background:#fff8e9}
         document.body.classList.remove('locked');
         $('party-hero').classList.add('invitation-reveal');
         $('invite-title').focus({ preventScroll: true });
-      }, reduceMotion.matches ? 0 : 2250);
+      }, reduceMotion.matches ? 1800 : 2250);
     };
     if (reduceMotion.matches) reveal();
     else setTimeout(reveal, 260);
