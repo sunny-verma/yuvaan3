@@ -296,6 +296,34 @@ body{background:#fff8e9}
   .ctr{padding-inline:8px}
   .step button{width:36px;height:44px}
 }
+
+.vehicle-options{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.vehicle-options button{min-height:44px;padding:7px 15px;border-radius:999px;border:2px solid #704523;background:#fffaf0;color:#382715;font:600 1rem var(--body);cursor:pointer}
+.vehicle-options button[aria-pressed="true"]{background:#ffc85d;box-shadow:0 2px 0 #704523}
+.delivery:not(.truck-mode) .cake-truck,.delivery:not(.truck-mode) .finish,.delivery.truck-mode .digger{display:none}
+.digger{position:absolute;inset:0;--steel:#362817;--paint:#f4b833}
+.digger-machine{position:absolute;left:9%;bottom:18px;width:84px;height:64px;z-index:2}
+.digger-treads,.digger-base,.digger-cab,.digger-boom,.digger-stick,.digger-bucket{position:absolute;border:2px solid var(--steel)}
+.digger-treads{bottom:0;left:0;width:84px;height:22px;border-radius:20px;background:repeating-radial-gradient(circle at center,#bd9c6d 0 4px,#554334 5px 7px) left center/20px 20px repeat-x}
+.digger-base{bottom:19px;left:6px;width:70px;height:22px;border-radius:6px;background:linear-gradient(#ffdf72,var(--paint))}
+.digger-cab{bottom:39px;left:14px;width:38px;height:30px;border-radius:5px;background:linear-gradient(130deg,#c8edf3 45%,#76a9b9 46%);box-shadow:inset 0 0 0 3px var(--paint)}
+.digger-boom{bottom:27px;left:57px;width:68px;height:12px;border-radius:12px;background:var(--paint);transform-origin:6px 50%;transform:rotate(-28deg);transition:transform .45s cubic-bezier(.22,.67,.24,1)}
+.digger-stick{left:53px;top:0;width:44px;height:10px;border-radius:10px;background:#ffd064;transform-origin:5px 50%;transform:rotate(82deg);transition:transform .45s cubic-bezier(.22,.67,.24,1)}
+.digger-bucket{right:-12px;top:-6px;width:22px;height:17px;border-radius:3px 3px 8px 8px;background:#83644a;transform:rotate(-20deg);transition:background .2s}
+.digger-load,.digger-bin{position:absolute;bottom:19px}
+.digger-load{left:calc(9% + 135px);width:21px;height:16px;border:2px solid #7c4e29;border-radius:3px;background:linear-gradient(90deg,#ffc45a 39%,#e48245 40% 57%,#ffc45a 58%)}
+.digger-bin{right:9%;width:47px;height:27px;border:2px solid #805a33;border-top-width:4px;border-radius:3px 3px 8px 8px;background:repeating-linear-gradient(0deg,#d19a5b 0 5px,#b88045 5px 7px)}
+.delivery[data-step="1"] .digger-boom{transform:rotate(-11deg)}
+.delivery[data-step="1"] .digger-stick{transform:rotate(42deg)}
+.delivery[data-step="2"] .digger-boom{transform:rotate(-53deg)}
+.delivery[data-step="2"] .digger-stick{transform:rotate(64deg)}
+.delivery[data-step="3"] .digger-boom{transform:rotate(-31deg)}
+.delivery[data-step="3"] .digger-stick{transform:rotate(31deg)}
+.delivery[data-step="1"] .digger-load,.delivery[data-step="2"] .digger-load{visibility:hidden}
+.delivery[data-step="1"] .digger-bucket,.delivery[data-step="2"] .digger-bucket{background:#ffc45a}
+.delivery[data-step="3"] .digger-load{left:auto;right:calc(9% + 13px);bottom:40px;z-index:1}
+@media(max-width:390px){.digger-machine{left:4%;scale:.84;transform-origin:left bottom}.digger-load{left:calc(4% + 114px)}}
+@media(prefers-reduced-motion:reduce){.digger-boom,.digger-stick,.digger-bucket{transition:none}}
 </style>
 </head>
 <body>
@@ -471,14 +499,25 @@ body{background:#fff8e9}
   </figure>
 </div>
 <div class="delivery" id="delivery">
-  <h2>Deliver the cake</h2>
-  <p>Tap or press the button three times to deliver Yuvaan’s cake.</p>
+  <h2>Birthday construction crew</h2>
+  <div class="vehicle-options" id="vehicle-options" role="group" aria-label="Choose a construction vehicle" hidden>
+    <button type="button" id="pick-digger" aria-pressed="true">Excavator</button>
+    <button type="button" id="pick-truck" aria-pressed="false">Dump truck</button>
+  </div>
+  <p id="delivery-instructions">Scoop, lift, and unload the birthday cargo.</p>
   <div class="track" aria-hidden="true">
     <div class="finish"></div>
+    <div class="digger" aria-hidden="true">
+      <div class="digger-load"></div><div class="digger-bin"></div>
+      <div class="digger-machine">
+        <div class="digger-treads"></div><div class="digger-base"></div><div class="digger-cab"></div>
+        <div class="digger-boom"><div class="digger-stick"><div class="digger-bucket"></div></div></div>
+      </div>
+    </div>
     <svg class="cake-truck" viewBox="0 -40 200 132"><use href="#truck" width="200" height="132" y="-40"/></svg>
     <div id="sprinkles" class="sprinkles"></div>
   </div>
-  <button class="chip" id="drive" type="button" hidden>Drive the truck</button>
+  <button class="chip" id="drive" type="button" hidden>Scoop the cargo</button>
   <progress id="delivery-progress" aria-label="Cake delivery progress" max="3" value="0" hidden></progress>
   <p class="delivery-status" id="delivery-status" role="status"></p>
 </div>
@@ -695,14 +734,50 @@ body{background:#fff8e9}
   const deliveryStatus = $('delivery-status');
   const progress = $('delivery-progress');
   const sprinkles = $('sprinkles');
-  drive.hidden = false;
-  progress.hidden = false;
+  const diggerButton = $('pick-digger');
+  const truckButton = $('pick-truck');
+  const instructions = $('delivery-instructions');
+  const modes = {
+    digger: {
+      instructions: 'Scoop, lift, and unload the birthday cargo.',
+      actions: ['Scoop the cargo', 'Lift the bucket', 'Unload the cargo', 'Start again'],
+      messages: ['Excavator back at the starting position.', 'Cargo scooped!', 'Bucket lifted!', 'Cargo delivered! Happy birthday, Yuvaan!']
+    },
+    truck: {
+      instructions: 'Drive the dump truck three times to deliver Yuvaan’s cake.',
+      actions: ['Drive the truck', 'Keep driving', 'Drive to the finish', 'Reset the truck'],
+      messages: ['Truck back at the starting line.', 'The cake is on its way!', 'Almost at the party!', 'Cake delivered! Happy birthday, Yuvaan!']
+    }
+  };
   const positions = ['8px', '21%', '42%', '63%'];
+  let mode = 'digger';
   let distance = 0;
+  let celebrationTimer;
+
+  function renderDelivery() {
+    delivery.dataset.step = distance;
+    delivery.style.setProperty('--truck-position', positions[distance]);
+    progress.value = distance;
+    drive.textContent = modes[mode].actions[distance];
+  }
+
+  function selectVehicle(vehicle) {
+    if (mode === vehicle) return;
+    clearTimeout(celebrationTimer);
+    mode = vehicle;
+    distance = 0;
+    drive.disabled = false;
+    sprinkles.replaceChildren();
+    delivery.classList.toggle('truck-mode', mode === 'truck');
+    diggerButton.setAttribute('aria-pressed', String(mode === 'digger'));
+    truckButton.setAttribute('aria-pressed', String(mode === 'truck'));
+    instructions.textContent = modes[mode].instructions;
+    deliveryStatus.textContent = '';
+    renderDelivery();
+  }
 
   function celebrateDelivery() {
-    drive.textContent = 'Reset the truck';
-    deliveryStatus.textContent = 'Cake delivered! Happy birthday, Yuvaan!';
+    deliveryStatus.textContent = modes[mode].messages[3];
     if (reduceMotion.matches) return;
     for (let index = 0; index < 16; index++) {
       const piece = document.createElement('i');
@@ -715,31 +790,32 @@ body{background:#fff8e9}
     }
   }
 
+  diggerButton.addEventListener('click', () => selectVehicle('digger'));
+  truckButton.addEventListener('click', () => selectVehicle('truck'));
   drive.addEventListener('click', () => {
+    if (drive.disabled) return;
     distance = (distance + 1) % positions.length;
-    delivery.style.setProperty('--truck-position', positions[distance]);
-    progress.value = distance;
-    if (distance === 0) {
-      sprinkles.replaceChildren();
-      drive.textContent = 'Drive the truck';
-      deliveryStatus.textContent = 'Truck back at the starting line.';
-    } else if (distance === 3) {
-      if (reduceMotion.matches) {
-        celebrateDelivery();
-      } else {
-        drive.disabled = true;
-        deliveryStatus.textContent = 'Pulling up to the party…';
-        setTimeout(() => {
-          drive.disabled = false;
-          celebrateDelivery();
-          drive.focus({ preventScroll: true });
-        }, 400);
-      }
+    renderDelivery();
+    if (distance === 0) sprinkles.replaceChildren();
+    if (distance !== 3) {
+      deliveryStatus.textContent = modes[mode].messages[distance];
+    } else if (reduceMotion.matches) {
+      celebrateDelivery();
     } else {
-      drive.textContent = 'Keep driving';
-      deliveryStatus.textContent = distance === 1 ? 'The cake is on its way!' : 'Almost at the party!';
+      drive.disabled = true;
+      deliveryStatus.textContent = 'Finishing the delivery…';
+      celebrationTimer = setTimeout(() => {
+        drive.disabled = false;
+        celebrateDelivery();
+        if (document.activeElement === document.body) drive.focus({ preventScroll: true });
+      }, 450);
     }
   });
+
+  $('vehicle-options').hidden = false;
+  drive.hidden = false;
+  progress.hidden = false;
+  renderDelivery();
 
   function alreadyOpened() {
     try { return sessionStorage.getItem('yuvaan-invitation-open') === 'yes'; }
