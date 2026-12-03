@@ -538,7 +538,7 @@ body{background:#f4e7cd}
             <div class="choice">
               <label><input type="radio" name="att" value="Yes" checked><span>Yes, we'll be there</span></label>
               <label><input type="radio" name="att" value="Maybe"><span>Maybe</span></label>
-              <label><input type="radio" name="att" value="No"><span>Sorry, we can't make it</span></label>
+              <label><input type="radio" name="att" value="No"><span>We’ll celebrate Yuvaan from afar</span></label>
             </div>
           </fieldset>
           <div class="counts" id="counts">
@@ -636,7 +636,7 @@ body{background:#f4e7cd}
     const name = $('name').value.trim();
     if (!name) { $('name').classList.add('bad'); $('name').focus(); return fail('Add your name so we know who is coming.'); }
     const a = att();
-    if (a !== 'No' && st.adults + st.kids === 0) return fail('Add at least one adult or kid, or choose "Sorry, we can\'t make it".');
+    if (a !== 'No' && st.adults + st.kids === 0) return fail('Add at least one adult or kid, or choose "We’ll celebrate Yuvaan from afar".');
     const data = { name, attending: a, adults: a === 'No' ? 0 : st.adults, kids: a === 'No' ? 0 : st.kids, note: $('note').value.trim() };
     $('send').disabled = true; $('send').textContent = 'Sending…'; $('err').hidden = true;
     const ok = () => {
