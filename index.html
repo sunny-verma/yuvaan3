@@ -8,7 +8,7 @@
 <title>Yuvaan's 3rd Birthday</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* Construction-site invitation: one hero scene (crane lowers the "3"), then a calm column of facts and a chunky RSVP. */
 :root{
@@ -389,6 +389,12 @@ body{background:#f4e7cd}
 .site-sign-primary{border-left:2px solid #50341f;background:repeating-linear-gradient(135deg,#e1a53d 0 8px,#ffe3a2 8px 16px) left / 10px 100% no-repeat,#ffc958;padding-left:22px}
 .essentials{border-top:1px solid #e3c896}
 @media(max-width:680px){.hero{padding-top:clamp(68px,16vw,112px)}.hero-copy .lede{font-size:1rem}.hero-signs{gap:8px}.site-sign{padding-inline:12px}.site-sign-primary{padding-left:17px}}
+/* fancy script accents */
+:root{--fancy:"Pacifico","Brush Script MT",cursive}
+.hero-copy h1 .turning,.paper-name span,.env .inv,.polaroid figcaption,.details h2,.rsvp h2,.done h3,.delivery h2{font-family:var(--fancy);font-weight:400;text-transform:none;letter-spacing:0}
+.hero-copy h1 .turning strong{font-weight:400}
+.polaroid figcaption{font-size:1.2rem;line-height:1.4}
+.delivery h2{font-size:clamp(1.6rem,4.2vw,2.1rem);line-height:1.2}
 </style>
 </head>
 <body>
